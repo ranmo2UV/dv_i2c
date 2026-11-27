@@ -11,7 +11,14 @@ class base_test extends uvm_test;
   endfunction
   
   function void build_phase(uvm_phase phase);
-    //create environment
+    env = environment::type_id::create("env", this);
   endfunction
   
+  //space for useful function
+task wait_unreset();
+  begin
+    @(posedge env.dut_vif.reset_n);
+  end
+endtask
+
 endclass

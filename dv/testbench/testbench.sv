@@ -1,27 +1,33 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
-
 `include "dut_if.sv"
-`include "lib_test.sv"
-//`include "adc_dms_model.sv"
+//… other includes
+
 
 module top;
-  //dut if instance
-  
-  //dut instance
-  
-  //other instances?
-  
+  dut_if dut_if();
+  i2c_slave dut( //in case of system-level verification
+  .SDA(dut_if.sdata), //complete interface connections
+  .SCL(dut_if.sclk),
+  .rst_n(dut_if.reset_n),
+  .address(dut_if.address),
+  .reg_rd_data(dut_if.reg_rd_data),
+  .reg_addr(dut_if.reg_addr),
+  .wr1rd0(dut_if.wr1rd0),
+  .reg_wr_data(dut_if.reg_wr_data),
+  .reg_req(dut_if.reg_req)
+  );
+
+  // other instances???
+  //clock/reset management???
   initial begin
-    $dumpfile("dump.vcd"); $dumpvars;
+
+    //database???
+    $dumpfile("dump.vcd"); //save waves
+    $dumpvars;
     $shm_open("waves.shm");
     $shm_probe("ASM");
-	//reset?
-  end
   
-  initial begin
-	//interface to database?
-    run_test(); //+UVM_TESTNAME=test_dummy
+    run_test(); //UVM entry point
   end
-    
 endmodule : top

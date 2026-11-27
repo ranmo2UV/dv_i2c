@@ -1,7 +1,7 @@
 class environment extends uvm_env;  
   `uvm_component_utils(environment)
   
-  //agents
+  
 
   virtual dut_if dut_vif;
   
