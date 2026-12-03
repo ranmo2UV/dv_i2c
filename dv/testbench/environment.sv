@@ -10,10 +10,13 @@ class environment extends uvm_env;
   endfunction
 	
   function void build_phase(uvm_phase phase);
+  super.build_phase(phase);
+  
 	//create other agents
   endfunction
 
   function void connect_phase(uvm_phase phase);
     //get interface from database 
   endfunction
+
 endclass : environment

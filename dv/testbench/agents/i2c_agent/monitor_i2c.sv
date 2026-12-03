@@ -12,6 +12,7 @@ class i2c_monitor extends uvm_monitor;
   endfunction : new
 
   function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
     port = new("port", this);
   endfunction : build_phase
   

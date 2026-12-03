@@ -7,12 +7,15 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
   `uvm_component_utils(i2c_driver)
 
   virtual dut_if dut_vif;
+  localparam int period_ns = 5000; // example at 200kHz
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
   endfunction : new
 
   function void build_phase(uvm_phase phase);
+  super.build_phase(phase);
+
   endfunction : build_phase
   
   function void connect_phase(uvm_phase phase);
@@ -21,6 +24,13 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
 
   task run_phase(uvm_phase phase);
     //...
+
+    forever begin
+      seq_item_port.get_next_item(req);
+      a
+      a
+      seq_item_port.item_done();
+    end
   endtask : run_phase
   
   local task set_start();
@@ -37,18 +47,28 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
     repeat(8) begin
       dut_vif.sda_val = b[7];
       b = b << 1;
-      //...
+      dut_vif.scl_val = 1;
+      #(period_ns*1ns);
+      dut_vif.scl_val = 0;
+      #(period_ns*1ns);
+
+      
     end
     dut_vif.sda_drive = 0;  //allow slave to set ACK
   endtask
   
   local task get_ack(output logic ack);
+
+
+
   endtask
         
   local task set_stop();
+
   endtask
   
   local task set_ack(logic ack = 1);
+  
   endtask
   
 endclass: i2c_driver
