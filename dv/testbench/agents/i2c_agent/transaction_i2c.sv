@@ -15,7 +15,7 @@ class i2c_basic_tr extends uvm_sequence_item;
     `uvm_field_int(read, UVM_ALL_ON)
   `uvm_object_utils_end
    
-  function new(string name="" );
+  function new(string name="i2c_basic_tr");
     super.new(name);
   endfunction
 

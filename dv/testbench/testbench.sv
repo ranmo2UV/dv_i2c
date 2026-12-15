@@ -1,6 +1,7 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
 `include "dut_if.sv"
+
 //… other includes
 
 
@@ -10,7 +11,7 @@ module top;
   .SDA(dut_if.sdata), //complete interface connections
   .SCL(dut_if.sclk),
   .rst_n(dut_if.reset_n),
-  .address(dut_if.address),
+  .address(0xA5),
   .reg_rd_data(dut_if.reg_rd_data),
   .reg_addr(dut_if.reg_addr),
   .wr1rd0(dut_if.wr1rd0),
@@ -30,4 +31,5 @@ module top;
   
     run_test(); //UVM entry point
   end
+
 endmodule : top

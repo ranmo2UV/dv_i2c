@@ -2,7 +2,6 @@ module i2c_slave(
   inout SDA,
   input SCL, rst_n,
   input [6:0] address,  //chip_id
-  
   output reg[7:0] reg_addr,
   output reg wr1rd0,
   output reg[7:0] reg_wr_data,
