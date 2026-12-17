@@ -3,10 +3,14 @@
 
 class i2c_basic_tr extends uvm_sequence_item;
   byte device_addr = 1;
-  
   rand byte addr;  //register address
   rand byte data;  //register value
   rand bit read;   //1: read; 0: write
+  
+  constraint addr_dut {
+    addr >= 0;
+    addr <= 8;
+  }
   
   `uvm_object_utils_begin(i2c_basic_tr)  
     `uvm_field_int(device_addr, UVM_ALL_ON)

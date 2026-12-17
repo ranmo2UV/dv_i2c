@@ -24,7 +24,7 @@ class i2c_agent extends uvm_agent;
   
     driver = i2c_driver::type_id::create("i2c_drv", this);
     monitor = i2c_monitor::type_id::create("i2c_mon", this);
-    m_seqr = uvm_sequencer#(i2c_tr)::type_id::create("m_seq", this);
+    m_seqr = uvm_sequencer#(i2c_basic_tr)::type_id::create("m_seq", this);
   endfunction : build_phase
 
   function void connect_phase(uvm_phase phase);
