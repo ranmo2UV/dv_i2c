@@ -1,3 +1,6 @@
+`ifndef _I2C_ENV
+`define _I2C_ENV
+
 class environment extends uvm_env;  
   `uvm_component_utils(environment)
   
@@ -12,8 +15,11 @@ class environment extends uvm_env;
 	
   function void build_phase(uvm_phase phase);
   super.build_phase(phase);
-  
-	//create other agents
+
+  my_agent = i2c_agent::type_id::create("my_agent", this);
+  assert(uvm_config_db#(virtual dut_if)::get(this, "", "dut_if", dut_vif));
+	
+  //create other agents
   endfunction
 
   function void connect_phase(uvm_phase phase);
@@ -22,3 +28,5 @@ class environment extends uvm_env;
   endfunction
 
 endclass : environment
+
+`endif // _I2C_ENV

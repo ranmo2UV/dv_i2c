@@ -10,7 +10,7 @@ class i2c_agent extends uvm_agent;
     
   //instanciate components
     i2c_driver driver;
-    uvm_sequencer#(i2c_tr) m_seqr;
+    uvm_sequencer#(i2c_basic_tr) m_seqr; 
     i2c_monitor monitor;
 
 

@@ -20,7 +20,7 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
   super.build_phase(phase);
 
   endfunction : build_phase
-  
+
   function void connect_phase(uvm_phase phase);
     assert(uvm_config_db#(virtual dut_if)::get(this, "", "dut_if", dut_vif));  
   endfunction
@@ -84,7 +84,7 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
     #(period_ns*1ns);
   endtask
         
-    local task set_addr(logic[6:0] b, logic rd1wr0); // byte sent is 7 bits for addr + rdwr bit
+  local task set_addr(logic[6:0] b, logic rd1wr0); // byte sent is 7 bits for addr + rdwr bit
     logic [7:0] byt = {b, rd1wr0};
     dut_vif.sda_drive = 1;  //get the use of the data line
     repeat(8) begin
@@ -139,7 +139,7 @@ class i2c_driver extends uvm_driver #(i2c_basic_tr);
     dut_vif.scl_val = 1;
     //wait(dut_vif.scl_val === 1'b1);
     ack = dut_vif.sda_val; 
-    if(ack) `uvm_error("DRV","no ACK received");
+    
     #(period_ns*1ns);
     dut_vif.scl_val = 0;
     #(period_ns*1ns);

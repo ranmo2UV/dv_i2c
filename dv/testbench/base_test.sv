@@ -1,3 +1,5 @@
+`ifndef _BASE_TEST
+`define _BASE_TEST
 `include "environment.sv"
 
 class base_test extends uvm_test;
@@ -26,7 +28,7 @@ endclass
 
 class random_test extends base_test;
 
-  i2c_random_dev_addr_seq my_seq;
+  i2c_rand_dev_addr_seq my_seq;
   `uvm_component_utils(random_test)
 
   function new(string name, uvm_component parent);
@@ -36,8 +38,8 @@ class random_test extends base_test;
 
   task run_phase(uvm_phase phase);
     phase.raise_objection(this);
-      my_seq = seq_i2c::type_id::create("my_seq", this);
-      my_seq.start(env.i2c_agent.m_seqr);
+      my_seq = i2c_rand_dev_addr_seq::type_id::create("my_seq", this);
+      my_seq.start(env.my_agent.m_seqr);
 
     phase.drop_objection(this);
 
@@ -45,4 +47,46 @@ class random_test extends base_test;
 
 endclass : random_test
 
+class read_test extends base_test;
 
+  i2c_read_seq my_seq;
+  `uvm_component_utils(read_test)
+
+  function new(string name, uvm_component parent);
+    super.new(name,parent);
+  endfunction
+
+
+  task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+      my_seq = i2c_read_seq::type_id::create("my_seq", this);
+      my_seq.start(env.my_agent.m_seqr);
+
+    phase.drop_objection(this);
+
+  endtask
+
+endclass : read_test
+
+class write_test extends base_test;
+
+  i2c_write_seq my_seq;
+  `uvm_component_utils(write_test)
+  
+  function new(string name, uvm_component parent);
+    super.new(name,parent);
+  endfunction
+
+
+  task run_phase(uvm_phase phase);
+    phase.raise_objection(this);
+      my_seq = i2c_write_seq::type_id::create("my_seq", this);
+      my_seq.start(env.my_agent.m_seqr);
+
+    phase.drop_objection(this);
+
+  endtask
+
+endclass : write_test
+
+`endif

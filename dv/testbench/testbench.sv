@@ -1,7 +1,14 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
-`include "dut_if.sv"
 
+`include "dut_if.sv"
+`include "transaction_i2c.sv"
+`include "seq_i2c.sv"
+`include "driver_i2c.sv"
+`include "monitor_i2c.sv"
+`include "agent_i2c.sv"
+`include "environment.sv"
+`include "base_test.sv"
 //… other includes
 
 
@@ -28,7 +35,7 @@ module top;
     $dumpvars;
     $shm_open("waves.shm");
     $shm_probe("ASM");
-  
+    uvm_config_db#(virtual dut_if)::set(null, "*", "dut_if", dut_if);
     run_test(); //UVM entry point
   end
 

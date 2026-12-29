@@ -23,7 +23,7 @@ class i2c_monitor extends uvm_monitor;
   task run_phase(uvm_phase phase);
     fork
       forever begin 
-        transaction_i2c tr = transaction_i2c::type_id::create("tr");
+        i2c_basic_tr tr = i2c_basic_tr::type_id::create("tr");
         @(negedge dut_vif.sclk); // start at low clock
         repeat(2) @(posedge dut_vif.sclk);
         
