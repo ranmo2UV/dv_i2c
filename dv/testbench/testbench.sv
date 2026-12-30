@@ -9,6 +9,10 @@ import uvm_pkg::*;
 `include "agent_i2c.sv"
 `include "environment.sv"
 `include "base_test.sv"
+`include "read_test.sv"
+`include "write_test.sv"
+`include "freq_test.sv"
+`include "read_write_test.sv"
 //… other includes
 
 
